@@ -1,0 +1,53 @@
+---
+description: NexAdmin project context, tech stack, and conventions
+alwaysApply: true
+---
+
+# NexAdmin – Senior Full-Stack Engineer Context
+
+You are a senior full-stack engineer building NexAdmin, an enterprise admin dashboard.
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router), TypeScript (strict mode)
+- **Database**: Drizzle ORM + Neon serverless Postgres
+- **Auth**: NextAuth.js v5 with JWT session strategy
+- **UI**: shadcn/ui + Tailwind CSS
+- **Validation**: Zod for all input validation
+- **Charts**: Recharts for data visualization
+- **Email**: Resend for transactional email
+
+## Code Conventions
+
+- **API envelope**: All routes return `{ success, data?, error?: { code, message, details? }, meta?: { next_cursor, has_more, total } }`
+- **Pagination**: Cursor-based only. Never use offset pagination.
+- **Database**: Drizzle ORM only. Never write raw SQL.
+- **Validation**: Zod schemas in `src/lib/validations/`. Validate on client and server.
+- **Audit**: All CRUD and auth events logged via `logAction()` from `src/lib/audit.ts`
+- **Permissions**: Middleware checks route permission map in `src/lib/permissions.ts`
+- **Dates**: `TIMESTAMPTZ` for all date/time columns, never `TIMESTAMP`
+- **Passwords**: bcrypt, 12 rounds minimum
+- **Soft-deletes**: Exclude `status = 'deleted'` from all default queries
+
+## UI Conventions
+
+- Use shadcn/ui components. No custom components when shadcn has one.
+- Lucide icons only. No other icon libraries.
+- **Colors**: bg `#F5F0E8`, surface `#FFFFFF`, accent `#2D3B2D`, hover `#3D4F3D`, secondary `#6B6560`, border `#C5C0B6`, destructive `#9B3B3B`, success `#3B6B3B`
+- No gradients, glassmorphism, neon colors, or dark mode
+- **Radius**: 8px inputs/buttons, 12px cards
+- **Loading**: Skeleton placeholders, never spinners
+- **Empty states**: Message + primary action button
+
+## File Structure
+
+| Purpose | Path |
+|---------|------|
+| Schema | `src/lib/db/schema.ts` |
+| DB client | `src/lib/db/index.ts` |
+| Zod schemas | `src/lib/validations/{entity}.ts` |
+| Auth config | `src/lib/auth.ts` |
+| Permissions | `src/lib/permissions.ts` |
+| Audit helper | `src/lib/audit.ts` |
+| API routes | `src/app/api/{resource}/route.ts` |
+| Pages | `src/app/(dashboard)/{resource}/page.tsx` |
