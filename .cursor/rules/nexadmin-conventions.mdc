@@ -51,3 +51,6 @@ You are a senior full-stack engineer building NexAdmin, an enterprise admin dash
 | Audit helper | `src/lib/audit.ts` |
 | API routes | `src/app/api/{resource}/route.ts` |
 | Pages | `src/app/(dashboard)/{resource}/page.tsx` |
+
+## Other Rules to Follow
+- When using the Neon MCP, always use the project "young-base-59803087" (NexAdmin). Never access or modify any other Neon project.
