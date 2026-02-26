@@ -5,7 +5,7 @@ import type { Permission } from '@/lib/validations/role';
 
 // ─── Public paths (no auth required) ───────────────────
 
-const PUBLIC_PATHS = ['/login', '/api/auth'];
+const PUBLIC_PATHS = ['/login', '/forgot-password', '/reset-password', '/api/auth'];
 const PUBLIC_API_PATHS = ['/api/auth/forgot-password', '/api/auth/reset-password'];
 
 function isPublicPath(pathname: string): boolean {
